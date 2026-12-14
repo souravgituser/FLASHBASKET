@@ -2,17 +2,19 @@ import React, { useState } from 'react';
 import { useStore } from '../context/StoreContext';
 
 const CheckoutSteps: React.FC<{ step: 2 | 3 }> = ({ step }) => (
-  <div className="flex items-center gap-space-sm mb-space-lg">
+  <div className="flex flex-wrap items-center gap-2 sm:gap-space-sm mb-space-md sm:mb-space-lg">
     <div className="flex items-center gap-1.5">
-      <span className="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[12px] font-bold">
+      <span className="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[12px] font-bold flex-shrink-0">
         <span className="material-symbols-outlined text-[15px]">check</span>
       </span>
-      <span className="font-label-md text-label-md text-on-surface">1. Basket</span>
+      <span className="font-label-sm sm:font-label-md text-label-sm sm:text-label-md text-on-surface whitespace-nowrap">
+        1. Basket
+      </span>
     </div>
-    <span className="h-[2px] w-6 sm:w-10 bg-secondary" />
+    <span className="h-[2px] w-4 sm:w-10 bg-secondary" />
     <div className="flex items-center gap-1.5">
       <span
-        className={`w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold ${
+        className={`w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold flex-shrink-0 ${
           step === 3
             ? 'bg-secondary text-on-secondary'
             : 'bg-primary-container text-on-primary'
@@ -21,17 +23,21 @@ const CheckoutSteps: React.FC<{ step: 2 | 3 }> = ({ step }) => (
         {step === 3 ? <span className="material-symbols-outlined text-[15px]">check</span> : '2'}
       </span>
       <span
-        className={`font-label-md text-label-md ${
+        className={`font-label-sm sm:font-label-md text-label-sm sm:text-label-md whitespace-nowrap ${
           step === 2 ? 'text-primary font-bold' : 'text-on-surface'
         }`}
       >
         2. Payment
       </span>
     </div>
-    <span className={`h-[2px] w-6 sm:w-10 ${step === 3 ? 'bg-secondary' : 'bg-surface-container-highest'}`} />
+    <span
+      className={`h-[2px] w-4 sm:w-10 ${
+        step === 3 ? 'bg-secondary' : 'bg-surface-container-highest'
+      }`}
+    />
     <div className="flex items-center gap-1.5">
       <span
-        className={`w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold ${
+        className={`w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-bold flex-shrink-0 ${
           step === 3
             ? 'bg-secondary text-on-secondary'
             : 'bg-surface-container-high text-on-surface-variant'
@@ -40,7 +46,7 @@ const CheckoutSteps: React.FC<{ step: 2 | 3 }> = ({ step }) => (
         {step === 3 ? <span className="material-symbols-outlined text-[15px]">check</span> : '3'}
       </span>
       <span
-        className={`font-label-md text-label-md ${
+        className={`font-label-sm sm:font-label-md text-label-sm sm:text-label-md whitespace-nowrap ${
           step === 3 ? 'text-secondary font-bold' : 'text-on-surface-variant'
         }`}
       >
@@ -423,7 +429,7 @@ export const PaymentView: React.FC = () => {
         </div>
 
         {/* RIGHT: Sticky Order Summary */}
-        <div className="lg:col-span-5 rounded-2xl bg-surface-container-lowest p-space-lg border border-[#EBECEF] shadow-sm flex flex-col gap-space-md lg:sticky lg:top-36">
+        <div className="lg:col-span-5 rounded-2xl bg-surface-container-lowest p-space-md sm:p-space-lg border border-[#EBECEF] shadow-sm flex flex-col gap-space-md lg:sticky lg:top-36">
           <div className="flex items-center justify-between border-b border-surface-container pb-space-sm">
             <h2 className="font-headline-sm text-headline-sm text-on-surface">
               Order Summary ({totalItemsCount} {totalItemsCount === 1 ? 'item' : 'items'})
@@ -556,7 +562,7 @@ export const PaymentView: React.FC = () => {
 };
 
 export const ConfirmationView: React.FC = () => {
-  const { confirmedOrder, orders, selectedLocation, setTrackingOpen, setActiveView } = useStore();
+  const { confirmedOrder, orders, setTrackingOpen, setActiveView, showToast } = useStore();
   const order = confirmedOrder || orders[0] || null;
 
   if (!order) {
@@ -579,39 +585,41 @@ export const ConfirmationView: React.FC = () => {
       <CheckoutSteps step={3} />
 
       {/* Confirmation Hero Banner */}
-      <div className="rounded-2xl bg-gradient-to-br from-secondary to-[#008A39] text-on-secondary p-space-xl shadow-md mb-space-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg">
-        <div className="flex items-start gap-space-md">
-          <div className="w-14 h-14 rounded-2xl bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center flex-shrink-0 shadow-sm">
-            <span className="material-symbols-outlined text-[34px]">check_circle</span>
+      <div className="rounded-2xl bg-gradient-to-br from-secondary to-[#008A39] text-on-secondary p-space-md sm:p-space-xl shadow-md mb-space-lg flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md sm:gap-space-lg">
+        <div className="flex items-start gap-space-sm sm:gap-space-md">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center flex-shrink-0 shadow-sm">
+            <span className="material-symbols-outlined text-[28px] sm:text-[34px]">
+              check_circle
+            </span>
           </div>
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1 min-w-0">
             <span className="font-label-sm text-label-sm text-secondary-fixed uppercase font-extrabold tracking-widest">
               Order Confirmed • Packing Started
             </span>
-            <h1 className="font-headline-lg text-headline-lg text-white leading-tight">
-              Your FlashBasket order #{order.id} is on the way!
+            <h1 className="text-[22px] leading-[28px] sm:text-headline-lg font-extrabold text-white">
+              Order #{order.id} is on the way!
             </h1>
-            <p className="font-body-md text-body-md text-white/90">
-              Dispatched from <strong>{selectedLocation.darkstoreName}</strong> to{' '}
+            <p className="font-body-sm sm:font-body-md text-body-sm sm:text-body-md text-white/90">
+              Dispatched from <strong>{order.darkstoreName}</strong> to{' '}
               <strong>{order.address}</strong> • Paid via <strong>{order.paymentMethod}</strong>
             </p>
           </div>
         </div>
 
-        <div className="bg-white/15 backdrop-blur-sm rounded-2xl p-space-md flex items-center gap-space-lg self-stretch md:self-auto justify-between">
+        <div className="bg-white/15 backdrop-blur-sm rounded-2xl p-space-sm sm:p-space-md grid grid-cols-2 gap-space-md sm:gap-space-lg flex-shrink-0">
           <div>
             <span className="font-label-sm text-label-sm text-secondary-fixed block">
               ESTIMATED ARRIVAL
             </span>
-            <span className="font-headline-lg text-headline-lg text-white font-extrabold tnum">
+            <span className="text-[18px] sm:text-headline-lg text-white font-extrabold tnum">
               {order.etaText}
             </span>
           </div>
-          <div className="text-right">
+          <div className="text-right border-l border-white/20 pl-space-md">
             <span className="font-label-sm text-label-sm text-secondary-fixed block">
               DELIVERY OTP
             </span>
-            <span className="font-headline-md text-headline-md text-white font-mono font-bold tracking-widest tnum">
+            <span className="text-[18px] sm:text-headline-md text-white font-mono font-bold tracking-widest tnum">
               {order.otp}
             </span>
           </div>
@@ -619,10 +627,10 @@ export const ConfirmationView: React.FC = () => {
       </div>
 
       {/* Dispatch Stages & Receipt Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-md sm:gap-space-lg">
         {/* Live Dispatch Progress */}
-        <div className="lg:col-span-7 rounded-2xl bg-surface-container-lowest p-space-lg border border-[#EBECEF] shadow-sm flex flex-col gap-space-md">
-          <div className="flex items-center justify-between">
+        <div className="lg:col-span-7 rounded-2xl bg-surface-container-lowest p-space-md sm:p-space-lg border border-[#EBECEF] shadow-sm flex flex-col gap-space-md">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-headline-sm text-headline-sm text-on-surface">
               Live Darkstore &amp; EV Rider Status
             </h2>
@@ -636,7 +644,7 @@ export const ConfirmationView: React.FC = () => {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-space-sm py-space-sm">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-space-xs sm:gap-space-sm py-space-xs">
             {[
               {
                 icon: 'receipt_long',
@@ -652,7 +660,7 @@ export const ConfirmationView: React.FC = () => {
               },
               {
                 icon: 'moped',
-                title: 'EV Rider Dispatched',
+                title: 'EV Dispatched',
                 sub: `${order.riderName} (${order.riderVehicle})`,
                 active: true,
               },
@@ -703,45 +711,83 @@ export const ConfirmationView: React.FC = () => {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-space-sm pt-space-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-space-xs sm:gap-space-sm pt-space-xs">
             <button
               type="button"
               onClick={() => setActiveView('storefront')}
-              className="px-space-lg py-space-xs rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors"
+              className="px-space-md py-2.5 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors text-center"
             >
               Continue Shopping
             </button>
             <button
               type="button"
               onClick={() => setActiveView('orders')}
-              className="px-space-lg py-space-xs rounded-xl bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors"
+              className="px-space-md py-2.5 rounded-xl bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors text-center"
             >
               View All Orders
+            </button>
+            <button
+              type="button"
+              onClick={() => showToast(`📄 Invoice #${order.id} downloaded`)}
+              className="px-space-md py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center gap-1"
+            >
+              <span className="material-symbols-outlined text-[18px]">download</span>
+              Invoice PDF
             </button>
           </div>
         </div>
 
         {/* Receipt Summary */}
-        <div className="lg:col-span-5 rounded-2xl bg-surface-container-lowest p-space-lg border border-[#EBECEF] shadow-sm flex flex-col gap-space-md">
-          <h2 className="font-headline-sm text-headline-sm text-on-surface border-b border-surface-container pb-space-sm">
-            Order Receipt • #{order.id}
-          </h2>
+        <div className="lg:col-span-5 rounded-2xl bg-surface-container-lowest p-space-md sm:p-space-lg border border-[#EBECEF] shadow-sm flex flex-col gap-space-md">
+          <div className="flex items-center justify-between border-b border-surface-container pb-space-sm">
+            <h2 className="font-headline-sm text-headline-sm text-on-surface">
+              Order Receipt • #{order.id}
+            </h2>
+            <span className="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold">
+              PAID
+            </span>
+          </div>
+
           <div className="flex flex-col gap-space-xs">
             {order.items.map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between font-body-sm text-body-sm py-1 border-b border-surface-container/60 tnum"
+                className="flex items-start justify-between gap-2 font-body-sm text-body-sm py-1.5 border-b border-surface-container/60 tnum"
               >
-                <div>
+                <div className="min-w-0">
                   <span className="font-bold text-primary mr-1.5">{item.quantity}x</span>
                   <span className="text-on-surface font-medium">{item.name}</span>
                   <span className="text-on-surface-variant ml-1">({item.weight})</span>
                 </div>
-                <span className="font-bold text-on-surface">₹{item.price * item.quantity}</span>
+                <span className="font-bold text-on-surface flex-shrink-0">
+                  ₹{item.price * item.quantity}
+                </span>
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-between pt-space-xs font-headline-md text-headline-md text-on-surface font-extrabold tnum">
+
+          <div className="flex flex-col gap-1 pt-space-xs text-body-sm text-on-surface-variant tnum">
+            <div className="flex justify-between">
+              <span>Items Subtotal</span>
+              <span>₹{order.subtotal}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>Handling &amp; Packaging</span>
+              <span>₹{order.handlingFee}</span>
+            </div>
+            <div className="flex justify-between text-secondary">
+              <span>Delivery Fee</span>
+              <span>{order.deliveryFee === 0 ? 'FREE' : `₹${order.deliveryFee}`}</span>
+            </div>
+            {order.discount > 0 && (
+              <div className="flex justify-between text-secondary font-semibold">
+                <span>Coupon Discount</span>
+                <span>-₹{order.discount}</span>
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between pt-space-sm border-t border-surface-container font-headline-md text-headline-md text-on-surface font-extrabold tnum">
             <span>Total Paid</span>
             <span className="text-secondary">₹{order.total}</span>
           </div>

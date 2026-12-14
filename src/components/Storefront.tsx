@@ -88,9 +88,9 @@ export const Storefront: React.FC = () => {
   return (
     <div className="flex flex-col w-full">
       {/* Top Notification Bar: Delivery Speed & Active Zone */}
-      <div className="w-full bg-surface-container-low py-space-xs px-margin rounded-xl mb-space-md flex flex-wrap items-center justify-between gap-space-sm">
-        <div className="flex items-center gap-space-sm">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm">
+      <div className="w-full bg-surface-container-low py-space-xs px-3 sm:px-margin rounded-xl mb-space-md flex flex-wrap items-center justify-between gap-space-xs sm:gap-space-sm">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-space-xs sm:gap-space-sm min-w-0">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm whitespace-nowrap flex-shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-ping" />
             LIVE DISPATCH ACTIVE
           </span>
@@ -107,7 +107,7 @@ export const Storefront: React.FC = () => {
           <button
             type="button"
             onClick={() => setTrackingOpen(true)}
-            className="text-primary hover:text-primary-container font-label-sm text-label-sm flex items-center gap-1 transition-colors"
+            className="text-primary hover:text-primary-container font-label-sm text-label-sm flex items-center gap-1 transition-colors whitespace-nowrap"
           >
             <span className="material-symbols-outlined text-[16px]">moped</span>
             Live Fleet Telemetry
@@ -189,34 +189,36 @@ export const Storefront: React.FC = () => {
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
             {/* Left Column: Editorial Value Prop */}
-            <div className="lg:col-span-7 flex flex-col gap-space-md">
-              <div className="inline-flex items-center gap-space-xs self-start px-space-md py-1.5 rounded-full bg-surface-container-lowest text-on-surface shadow-sm">
-                <span className="material-symbols-outlined text-primary text-[18px]">bolt</span>
-                <span className="font-label-md text-label-md">
+            <div className="lg:col-span-7 flex flex-col gap-space-sm sm:gap-space-md min-w-0">
+              <div className="inline-flex items-center gap-1.5 self-start max-w-full px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface shadow-sm">
+                <span className="material-symbols-outlined text-primary text-[16px] sm:text-[18px] flex-shrink-0">
+                  bolt
+                </span>
+                <span className="font-label-sm sm:font-label-md text-label-sm sm:text-label-md truncate">
                   Delivering to {selectedLocation.fullAddress}
                 </span>
-                <span className="w-1 h-1 rounded-full bg-outline" />
-                <span className="font-label-md text-label-md text-secondary font-bold tnum">
+                <span className="w-1 h-1 rounded-full bg-outline flex-shrink-0" />
+                <span className="font-label-sm sm:font-label-md text-label-sm sm:text-label-md text-secondary font-bold tnum whitespace-nowrap flex-shrink-0">
                   {selectedLocation.etaMins} Mins
                 </span>
               </div>
 
-              <h1 className="font-headline-xl-mobile sm:font-headline-xl text-headline-xl-mobile sm:text-headline-xl text-on-surface tracking-tight max-w-xl">
+              <h1 className="text-[28px] leading-[34px] sm:text-headline-xl font-extrabold text-on-surface tracking-tight max-w-xl">
                 Everything you need.
                 <br />
                 <span className="text-primary-container">Delivered before you blink.</span>
               </h1>
 
-              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+              <p className="font-body-md sm:font-body-lg text-body-md sm:text-body-lg text-on-surface-variant max-w-lg">
                 Fresh farm-harvested produce, cold dairy, pantry staples, and late-night cravings at
                 your door in 10–12 minutes flat. Powered by hyperlocal dark stores.
               </p>
 
               {/* CTA Cluster */}
-              <div className="flex flex-wrap items-center gap-space-md pt-space-xs">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-space-sm sm:gap-space-md pt-space-xs">
                 <a
                   href="#popular-section"
-                  className="flex items-center gap-space-xs px-space-xl py-space-sm bg-primary-container text-on-primary-container hover:bg-primary font-label-lg text-label-lg rounded-xl shadow-sm hover:shadow transition-all group"
+                  className="flex items-center justify-center gap-space-xs px-space-xl py-space-sm bg-primary-container text-on-primary-container hover:bg-primary font-label-lg text-label-lg rounded-xl shadow-sm hover:shadow transition-all group"
                 >
                   <span>Start Shopping Now</span>
                   <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">
@@ -225,7 +227,7 @@ export const Storefront: React.FC = () => {
                 </a>
                 <a
                   href="#categories-slider"
-                  className="flex items-center gap-space-xs px-space-lg py-space-sm bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-lg text-label-lg rounded-xl transition-colors"
+                  className="flex items-center justify-center gap-space-xs px-space-lg py-space-sm bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-lg text-label-lg rounded-xl transition-colors"
                 >
                   <span>Explore 12 Categories</span>
                   <span className="material-symbols-outlined text-[18px]">grid_view</span>

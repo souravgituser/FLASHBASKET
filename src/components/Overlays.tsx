@@ -70,12 +70,12 @@ export const Overlays: React.FC = () => {
       {(activeOrder || totalItemsCount > 0) &&
         activeView !== 'payment' &&
         activeView !== 'confirmation' && (
-        <div className="fixed bottom-5 right-5 z-30 flex items-center gap-2">
+        <div className="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 z-30 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2">
           {activeOrder && (
             <button
               type="button"
               onClick={() => setTrackingOpen(true)}
-              className="flex items-center gap-space-sm p-space-xs pr-space-md bg-inverse-surface text-inverse-on-surface rounded-2xl shadow-xl hover:scale-[1.02] transition-all group border border-outline/20"
+              className="flex items-center justify-between sm:justify-start gap-space-sm p-space-xs pr-space-md bg-inverse-surface text-inverse-on-surface rounded-2xl shadow-xl hover:scale-[1.02] transition-all group border border-outline/20"
             >
               <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-on-secondary">
                 <span className="material-symbols-outlined text-[22px]">moped</span>

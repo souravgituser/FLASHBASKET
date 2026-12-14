@@ -68,17 +68,18 @@ export const Header: React.FC = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 bg-surface-container-lowest border-b border-surface-container-highest shadow-[0_1px_4px_rgba(26,28,31,0.04)]">
-      <div className="h-20 w-full max-w-[1240px] mx-auto px-margin flex items-center justify-between gap-gutter">
-        {/* Brand & Location */}
-        <div className="flex items-center gap-space-lg flex-shrink-0">
+    <header className="sticky top-0 z-40 w-full bg-surface-container-lowest border-b border-surface-container-highest shadow-[0_1px_4px_rgba(26,28,31,0.04)]">
+      {/* Row 1: Brand + (Desktop Search & Location) + Orders/Profile/Basket */}
+      <div className="h-16 md:h-20 w-full max-w-[1240px] mx-auto px-3 sm:px-margin flex items-center justify-between gap-2 md:gap-gutter">
+        {/* Brand & Desktop Location */}
+        <div className="flex items-center gap-space-sm lg:gap-space-lg flex-shrink-0 min-w-0">
           <button
             type="button"
             onClick={handleHomeReset}
-            className="flex items-center gap-space-sm text-left group focus:outline-none"
+            className="flex items-center gap-2 text-left group focus:outline-none"
           >
-            <BrandLogoMark className="h-9 w-9 flex-shrink-0 group-hover:scale-105 transition-transform" />
-            <span className="font-headline-sm text-headline-sm text-primary uppercase tracking-tight font-extrabold">
+            <BrandLogoMark className="h-8 w-8 md:h-9 md:w-9 flex-shrink-0 group-hover:scale-105 transition-transform" />
+            <span className="text-[15px] sm:text-[16px] text-primary uppercase tracking-tight font-extrabold">
               FLASHBASKET
             </span>
           </button>
@@ -86,17 +87,17 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => setLocationModalOpen(true)}
-            className="hidden sm:flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container-low hover:bg-surface-container transition-colors rounded-full border border-surface-container-highest text-left group"
+            className="hidden md:flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container-low hover:bg-surface-container transition-colors rounded-full border border-surface-container-highest text-left group"
           >
             <span className="material-symbols-outlined text-primary text-[20px]">location_on</span>
             <div className="flex flex-col">
               <span className="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
-                <span className="inline-block px-1.5 py-0.5 rounded-full bg-on-surface text-surface-container-lowest font-label-sm text-label-sm tnum">
+                <span className="inline-block px-1.5 py-0.5 rounded-full bg-on-surface text-surface-container-lowest font-label-sm text-label-sm tnum whitespace-nowrap">
                   ⚡ {selectedLocation.etaMins} Mins
                 </span>
                 Deliver to
               </span>
-              <span className="font-label-md text-label-md text-on-surface truncate max-w-[160px]">
+              <span className="font-label-md text-label-md text-on-surface truncate max-w-[150px] lg:max-w-[175px]">
                 {selectedLocation.area}
               </span>
             </div>
@@ -106,8 +107,8 @@ export const Header: React.FC = () => {
           </button>
         </div>
 
-        {/* Search Bar + Trending */}
-        <div className="flex-1 max-w-[580px] mx-gutter-sm flex flex-col justify-center gap-1">
+        {/* Desktop Search Bar + Trending */}
+        <div className="hidden md:flex flex-1 max-w-[560px] mx-gutter-sm flex-col justify-center gap-1">
           <div className="flex items-center w-full bg-surface-container-low rounded-xl px-space-md py-space-xs border border-surface-container-highest focus-within:border-primary transition-all">
             <span className="material-symbols-outlined text-on-surface-variant text-[20px] mr-space-xs">
               search
@@ -162,24 +163,26 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Orders, Profile, Basket */}
-        <div className="flex items-center gap-space-sm sm:gap-space-md flex-shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-space-sm flex-shrink-0">
           <button
             type="button"
             onClick={() => setActiveView('orders')}
-            className={`flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg transition-colors ${
+            aria-label="Orders"
+            className={`flex items-center gap-space-xs p-2 sm:px-space-sm sm:py-space-xs rounded-lg transition-colors ${
               activeView === 'orders'
                 ? 'bg-surface-container-high text-on-surface font-bold'
                 : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
             }`}
           >
             <span className="material-symbols-outlined text-[20px]">receipt_long</span>
-            <span className="font-label-md text-label-md hidden md:inline">Orders</span>
+            <span className="font-label-md text-label-md hidden lg:inline">Orders</span>
           </button>
 
           <button
             type="button"
             onClick={() => setActiveView('profile')}
-            className={`flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg transition-colors ${
+            aria-label="Account Profile"
+            className={`flex items-center gap-space-xs p-1 sm:px-space-sm sm:py-space-xs rounded-lg transition-colors ${
               activeView === 'profile'
                 ? 'bg-surface-container-high text-on-surface'
                 : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
@@ -187,10 +190,10 @@ export const Header: React.FC = () => {
           >
             <img
               alt="Rohan Verma"
-              className="w-8 h-8 rounded-full object-cover"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover"
               src={PROFILE_AVATAR}
             />
-            <div className="hidden md:flex flex-col text-left">
+            <div className="hidden lg:flex flex-col text-left">
               <span className="font-label-sm text-label-sm text-on-surface-variant">Hi, Rohan</span>
               <span className="font-label-md text-label-md text-on-surface">Account</span>
             </div>
@@ -199,10 +202,15 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="flex items-center gap-space-sm bg-primary-container text-on-primary-container px-space-md py-space-sm rounded-xl font-label-lg text-label-lg hover:bg-primary transition-colors shadow-sm tnum"
+            className="flex items-center gap-1.5 sm:gap-space-sm bg-primary-container text-on-primary-container px-2.5 sm:px-space-md py-2 sm:py-space-sm rounded-xl font-label-md sm:font-label-lg text-label-md sm:text-label-lg hover:bg-primary transition-colors shadow-sm tnum"
           >
-            <span className="material-symbols-outlined text-[20px]">shopping_bag</span>
-            <span className="whitespace-nowrap">
+            <span className="material-symbols-outlined text-[18px] sm:text-[20px]">
+              shopping_bag
+            </span>
+            <span className="whitespace-nowrap sm:hidden">
+              {totalItemsCount === 0 ? 'Basket' : `${totalItemsCount} • ₹${grandTotal}`}
+            </span>
+            <span className="whitespace-nowrap hidden sm:inline">
               {totalItemsCount === 0
                 ? 'My Basket'
                 : `${totalItemsCount} ${totalItemsCount === 1 ? 'item' : 'items'} • ₹${grandTotal}`}
@@ -214,12 +222,71 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
+      {/* Mobile Row 2: Tappable Location Pill + Full-Width Search Bar */}
+      <div className="md:hidden w-full max-w-[1240px] mx-auto px-3 pb-2.5 flex flex-col gap-2">
+        <button
+          type="button"
+          onClick={() => setLocationModalOpen(true)}
+          className="w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-surface-container-low border border-surface-container-highest text-left"
+        >
+          <div className="flex items-center gap-1.5 min-w-0">
+            <span className="material-symbols-outlined text-primary text-[18px] flex-shrink-0">
+              location_on
+            </span>
+            <span className="px-1.5 py-0.5 rounded-full bg-on-surface text-surface-container-lowest font-label-sm text-label-sm whitespace-nowrap flex-shrink-0 tnum">
+              ⚡ {selectedLocation.etaMins}m
+            </span>
+            <span className="font-label-md text-label-md text-on-surface truncate">
+              {selectedLocation.area}, {selectedLocation.city}
+            </span>
+          </div>
+          <span className="material-symbols-outlined text-on-surface-variant text-[18px] flex-shrink-0">
+            expand_more
+          </span>
+        </button>
+
+        <div className="flex items-center w-full bg-surface-container-low rounded-xl px-3 py-1.5 border border-surface-container-highest focus-within:border-primary transition-all">
+          <span className="material-symbols-outlined text-on-surface-variant text-[20px] mr-1.5">
+            search
+          </span>
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              if (activeView !== 'storefront') setActiveView('storefront');
+            }}
+            placeholder="Search mangoes, curd, cold brew, snacks..."
+            className="w-full bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none"
+            aria-label="Search groceries"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="flex items-center justify-center p-1 text-on-surface-variant hover:text-on-surface rounded-full"
+              title="Clear search"
+            >
+              <span className="material-symbols-outlined text-[16px]">close</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={handleVoiceSearch}
+            className="flex items-center justify-center p-1 text-on-surface-variant hover:text-primary rounded-full transition-colors"
+            title="Voice search"
+          >
+            <span className="material-symbols-outlined text-[18px]">mic</span>
+          </button>
+        </div>
+      </div>
+
       {/* Category Aisle Bar */}
       <nav
         aria-label="Store Aisles"
-        className="h-12 w-full max-w-[1240px] mx-auto px-margin flex items-center justify-between border-t border-surface-container-highest overflow-x-auto no-scrollbar gap-space-md"
+        className="h-11 w-full max-w-[1240px] mx-auto px-3 sm:px-margin flex items-center justify-between border-t border-surface-container-highest overflow-x-auto no-scrollbar gap-space-sm"
       >
-        <div className="flex items-center gap-space-sm flex-shrink-0">
+        <div className="flex items-center gap-space-xs sm:gap-space-sm flex-shrink-0">
           {NAV_AISLES.map((aisle) => {
             const isActive = activeView === 'storefront' && selectedCategory === aisle.id;
             return (
@@ -243,7 +310,7 @@ export const Header: React.FC = () => {
           })}
         </div>
 
-        <div className="flex items-center pl-space-md flex-shrink-0">
+        <div className="flex items-center pl-space-sm flex-shrink-0">
           <button
             type="button"
             onClick={() => setActiveView('membership')}

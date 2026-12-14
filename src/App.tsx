@@ -16,9 +16,9 @@ const AppShell: React.FC = () => {
   const { activeView } = useStore();
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+    <div className="min-h-screen flex flex-col bg-surface text-on-surface overflow-x-hidden">
       <Header />
-      <main className="w-full max-w-[1240px] mx-auto px-margin pt-36 flex-1">
+      <main className="w-full max-w-[1240px] mx-auto px-3 sm:px-margin pt-4 sm:pt-6 flex-1">
         {activeView === 'storefront' && <Storefront />}
         {activeView === 'orders' && <OrdersView />}
         {activeView === 'profile' && <ProfileView />}

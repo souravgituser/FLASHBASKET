@@ -29,9 +29,14 @@ export interface OrderRecord {
   riderVehicle: string;
   otp: string;
   address: string;
+  darkstoreName: string;
   paymentMethod: string;
   instructions?: string;
   items: { name: string; weight: string; quantity: number; price: number }[];
+  subtotal: number;
+  handlingFee: number;
+  deliveryFee: number;
+  discount: number;
   total: number;
 }
 
@@ -224,6 +229,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         riderVehicle: 'EV-104',
         otp: newOtp,
         address: selectedLocation.area,
+        darkstoreName: selectedLocation.darkstoreName,
         paymentMethod,
         instructions,
         items: cartLines.map((l) => ({
@@ -232,6 +238,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           quantity: l.quantity,
           price: l.product.price,
         })),
+        subtotal: itemsSubtotal,
+        handlingFee,
+        deliveryFee,
+        discount: couponDiscount,
         total: grandTotal,
       };
 
@@ -251,7 +261,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast(`🎉 Order #${newId} confirmed! Packing at ${selectedLocation.darkstoreName}.`);
     },
-    [cartLines, grandTotal, selectedLocation, showToast]
+    [
+      cartLines,
+      couponDiscount,
+      deliveryFee,
+      grandTotal,
+      handlingFee,
+      itemsSubtotal,
+      selectedLocation,
+      showToast,
+    ]
   );
 
   return (
